@@ -11,9 +11,19 @@ Reverse lookup of page paths is only supported for the default language (L=0) at
 1. Finding all pages potentially matching the last part of the URL path by executing a wildcard search on the "pages" table
 2. Reducing the result set by verifying that the possible target page is part of the request domain's page tree
 3. Generating the full URL path for the potential target pages and checking if it matches the given path
+4. Returning the first match
 
-Additional database queries required by this feature (worst case): 1 + P * R + P * R => 2 * P * R
+Additional database queries required by this feature (worst case): 1 + P * D + P * D => 2 * D * R
 
-With P the number of potentially matching pages, R the median rootline depth.
+With P the number of potentially matching pages, D the median rootline depth.
 
 ### PostVar Sets
+Reverse lookup for (fixed) PostVar sets requires the page path to the target page being already generated. Lookup happens by
+
+1. Retrieving all records for the given PostVar from the database
+2. Iterating over the result set and matching the generated path segment for each record against the given PostVar
+3. Returning the first match
+
+Additional database queries required by this feature (worst case): 1 + R => R
+
+With R the number of records.
