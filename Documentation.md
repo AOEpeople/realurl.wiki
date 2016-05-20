@@ -12,10 +12,8 @@ Reverse lookup of page paths is only supported for the default language (L=0) at
 2. Reducing the result set by verifying that the possible target page is part of the request domain's page tree
 3. Generating the full URL path for the potential target pages and checking if it matches the given path
 
-Additional database queries introduced by this feature (worst case):
+Additional database queries required by this feature (worst case): 1 + P * R + P * R => 2 * P * R
 
-Let P the number of potentially matching pages, R the median rootline depth.
-
-1 + P * R + P * R => 2 * P * R
+With P the number of potentially matching pages, R the median rootline depth.
 
 ### PostVar Sets
