@@ -13,7 +13,7 @@ Reverse lookup of page paths is only supported for the default language (L=0) at
 3. Generating the full URL path for the potential target pages and checking if it matches the given path
 4. Returning the first match
 
-Additional database queries required by this feature (worst case): 1 + P * D + P * D => 2 * D * R
+Additional database queries required by this feature (worst case): 1 + P * D + P * D => 2 * P * D
 
 With P the number of potentially matching pages, D the median rootline depth.
 
